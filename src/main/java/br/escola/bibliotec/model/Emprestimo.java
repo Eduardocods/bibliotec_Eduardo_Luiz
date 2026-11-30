@@ -59,4 +59,6 @@ public class Emprestimo {
     public Long getId() {return id;}
 
     public void setId(Long id) {this.id = id;}
+
+    public boolean isAtrasado() {return status == StatusEmprestimo.ATIVO && dataPrevistaDevolucao.isBefore(LocalDate.now());}
 }

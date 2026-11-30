@@ -16,7 +16,6 @@ public class EmprestimoService {
 
     private static final int LIMITE_ATIVOS = 3;
     private static final int PRAZO_EM_DIAS = 7;
-
     private final EmprestimoRepository emprestimoRepository;
     private final LivroRepository livroRepository;
     private final LeitorRepository leitorRepository;
@@ -73,4 +72,10 @@ public class EmprestimoService {
         emprestimoRepository.save(emprestimo);
 
     }
+
+    public List<Emprestimo> listarAtrasados() {
+        return emprestimoRepository.buscarAtrasados(
+                StatusEmprestimo.ATIVO, LocalDate.now());
+    }
+
 }

@@ -201,3 +201,17 @@ td.acoes .botao { margin-right: .3rem; }
     background: var(--verde);
     border-color: var(--dourado);
 }
+
+tbody tr.linha-atrasada,
+tbody tr.linha-atrasada:nth-child(even) {
+    background: #f8d7d3;
+}
+
+tbody tr.linha-atrasada:hover {
+    background: #f1b9b2;
+}
+
+tbody tr.linha-atrasada td {
+    color: #7a1f17;
+    font-weight: bold;
+}
