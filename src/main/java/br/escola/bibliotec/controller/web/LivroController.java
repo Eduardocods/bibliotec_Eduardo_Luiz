@@ -5,12 +5,14 @@ import br.escola.bibliotec.model.Categoria;
 import br.escola.bibliotec.model.Livro;
 import br.escola.bibliotec.service.CategoriaService;
 import br.escola.bibliotec.service.LivroService;
+import br.escola.bibliotec.exception.RegraNegocioException;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/livros")
@@ -41,6 +43,7 @@ public class LivroController {
         return formulario(model);
     }
 
+
     @PostMapping
     public String salvar(@Valid @ModelAttribute("livro") Livro livro,
                          BindingResult resultado,
@@ -68,26 +71,28 @@ public class LivroController {
             return formulario(model);
         }
 
-        livroService.salvar(livro);
-
-        redirectAttributes.addFlashAttribute(
-                "mensagem",
-                "Livro salvo com sucesso!"
-        );
-
+        try {
+            livroService.salvar(livro);
+        } catch (RegraNegocioException ex) {
+            resultado.rejectValue("quantidadeTotal", "quantidade.insuficiente",
+                    ex.getMessage());
+            return formulario(model);
+        }
+        redirectAttributes.addFlashAttribute("mensagem","mensagem");
         return "redirect:/livros";
+
     }
 
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model) {
-        var livro = livroService.buscarPorId(id);
+        Optional<Livro> livro = livroService.buscarPorId(id);
 
         if (livro.isEmpty()) {
             return "redirect:/livros";
         }
 
         model.addAttribute("livro", livro.get());
-        return formulario(model);
+        return formulario(model);   // carrega a LISTA de categorias
     }
 
     @PostMapping("/{id}/excluir")

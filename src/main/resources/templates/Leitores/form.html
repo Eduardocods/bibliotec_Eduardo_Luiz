@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar leitor | BiblioTec</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Cadastrar leitor</h1>
+
+<form th:action="@{/leitores/salvar}"
+      th:object="${leitor}"
+      method="post">
+
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}">
+    <p th:errors="*{nome}"></p>
+
+    <label>Matrícula:</label>
+    <input type="text" th:field="*{matricula}">
+    <p th:errors="*{matricula}"></p>
+
+    <label>E-mail:</label>
+    <input type="email" th:field="*{email}">
+    <p th:errors="*{email}"></p>
+
+    <label>Tipo:</label>
+    <select th:field="*{tipo}">
+        <option value="">Selecione</option>
+        <option th:each="tipo : ${tipos}"
+                th:value="${tipo}"
+                th:text="${tipo.rotulo}">
+        </option>
+    </select>
+    <p th:errors="*{tipo}"></p>
+
+    <button type="submit">Salvar leitor</button>
+
+    <a th:href="@{/leitores}">Cancelar</a>
+
+</form>
+
+</body>
+</html>
