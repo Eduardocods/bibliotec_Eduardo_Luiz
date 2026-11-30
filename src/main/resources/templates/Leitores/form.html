@@ -1,44 +1,57 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastrar leitor | BiblioTec</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+
+<head th:replace="~{fragments/layout :: cabeca('Cadastrar leitor')}"></head>
+
 <body>
 
-<h1>Cadastrar leitor</h1>
+<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+
+<h1>📚 Cadastrar leitor</h1>
 
 <form th:action="@{/leitores/salvar}"
       th:object="${leitor}"
       method="post">
 
-    <label>Nome:</label>
-    <input type="text" th:field="*{nome}">
-    <p th:errors="*{nome}"></p>
+    <p>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}">
+        <span th:errors="*{nome}"></span>
+    </p>
 
-    <label>Matrícula:</label>
-    <input type="text" th:field="*{matricula}">
-    <p th:errors="*{matricula}"></p>
+    <p>
+        <label for="matricula">Matrícula:</label>
+        <input type="text" id="matricula" th:field="*{matricula}">
+        <span th:errors="*{matricula}"></span>
+    </p>
 
-    <label>E-mail:</label>
-    <input type="email" th:field="*{email}">
-    <p th:errors="*{email}"></p>
+    <p>
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" th:field="*{email}">
+        <span th:errors="*{email}"></span>
+    </p>
 
-    <label>Tipo:</label>
-    <select th:field="*{tipo}">
-        <option value="">Selecione</option>
-        <option th:each="tipo : ${tipos}"
-                th:value="${tipo}"
-                th:text="${tipo.rotulo}">
-        </option>
-    </select>
-    <p th:errors="*{tipo}"></p>
+    <p>
+        <label for="tipo">Tipo:</label>
+        <select id="tipo" th:field="*{tipo}">
+            <option value="">Selecione</option>
+            <option th:each="tipo : ${tipos}"
+                    th:value="${tipo}"
+                    th:text="${tipo.rotulo}">
+            </option>
+        </select>
+        <span th:errors="*{tipo}"></span>
+    </p>
 
-    <button type="submit">Salvar leitor</button>
+    <p class="barra">
+        <button type="submit" class="botao">Salvar leitor</button>
 
-    <a th:href="@{/leitores}">Cancelar</a>
+        <a class="botao botao-secundario"
+           th:href="@{/leitores}">
+            Cancelar
+        </a>
+    </p>
 
 </form>
 

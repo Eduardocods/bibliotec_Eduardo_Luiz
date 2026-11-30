@@ -62,8 +62,16 @@ public class LivroService {
         livroRepository.save(livro);
     }
 
-
     public void excluir(Long id) {
+
+        long emprestimos = emprestimoRepository.countByLivroId(id);
+
+        if (emprestimos > 0) {
+            throw new RegraNegocioException(
+                    "Não é possível excluir: este livro possui empréstimos cadastrados."
+            );
+        }
+
         livroRepository.deleteById(id);
     }
 

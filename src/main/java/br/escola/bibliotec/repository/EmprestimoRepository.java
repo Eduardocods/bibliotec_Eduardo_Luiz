@@ -12,10 +12,11 @@ import java.util.List;
 public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
 
     List<Emprestimo> findAllByOrderByDataEmprestimoDescIdDesc();
-
     long countByLeitorIdAndStatus(Long leitorId, StatusEmprestimo status);
 
     long countByLivroIdAndStatus(Long livroId, StatusEmprestimo status);
+
+    long countByLivroId(Long livroId);
 
     @Query("""
         select e from Emprestimo e

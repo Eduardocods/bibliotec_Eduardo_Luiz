@@ -78,7 +78,10 @@ public class LivroController {
                     ex.getMessage());
             return formulario(model);
         }
-        redirectAttributes.addFlashAttribute("mensagem","mensagem");
+        redirectAttributes.addFlashAttribute(
+                "mensagem",
+                "Livro salvo com sucesso!"
+        );
         return "redirect:/livros";
 
     }
@@ -99,12 +102,21 @@ public class LivroController {
     public String excluir(@PathVariable Long id,
                           RedirectAttributes redirectAttributes) {
 
-        livroService.excluir(id);
+        try {
+            livroService.excluir(id);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem",
-                "Livro excluído com sucesso!"
-        );
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    "Livro excluído com sucesso!"
+            );
+
+        } catch (RegraNegocioException ex) {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    ex.getMessage()
+            );
+        }
 
         return "redirect:/livros";
     }

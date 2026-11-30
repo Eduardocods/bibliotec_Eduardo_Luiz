@@ -7,27 +7,36 @@
 
 <nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
 
-<h1>Livros da biblioteca</h1>
+<h1>📚 Livros da biblioteca</h1>
 
 <p class="barra">
     <a class="botao" th:href="@{/livros/novo}">Novo livro</a>
+
     <a class="botao botao-secundario" th:href="@{/categorias}">
         Categorias
     </a>
 </p>
 
-<p class="mensagem" th:if="${mensagem}"
-   th:text="${mensagem}">Mensagem</p>
+<p class="mensagem"
+   th:if="${mensagem}"
+   th:text="${mensagem}">
+    Mensagem
+</p>
 
 <form class="busca" method="get" th:action="@{/livros}">
-    <input type="text" name="titulo"
+
+    <input type="text"
+           name="titulo"
            placeholder="Buscar por título..."
            th:value="${titulo}">
 
     <button type="submit" class="botao">Buscar</button>
 
     <a class="botao botao-secundario"
-       th:href="@{/livros}">Limpar</a>
+       th:href="@{/livros}">
+        Limpar
+    </a>
+
 </form>
 
 <p class="vazio" th:if="${#lists.isEmpty(livros)}">
@@ -40,21 +49,26 @@
     <thead>
     <tr>
         <th>ID</th>
-        <th>Título</th>
-        <th>Autor</th>
+        <th>TÍTULO</th>
+        <th>AUTOR</th>
         <th>ISBN</th>
-        <th>Categoria</th>
-        <th>Disponíveis</th>
-        <th>Ações</th>
+        <th>CATEGORIA</th>
+        <th>DISPONÍVEIS</th>
+        <th>AÇÕES</th>
     </tr>
     </thead>
 
     <tbody>
     <tr th:each="livro : ${livros}">
+
         <td th:text="${livro.id}">1</td>
+
         <td th:text="${livro.titulo}">Título</td>
+
         <td th:text="${livro.autor}">Autor</td>
-        <td th:text="${livro.isbn}">9780000000000</td>
+
+        <td th:text="${livro.isbn}">ISBN</td>
+
         <td th:text="${livro.categoria.nome}">Categoria</td>
 
         <td th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
@@ -62,7 +76,8 @@
         </td>
 
         <td>
-            <a th:href="@{/livros/{id}/editar(id=${livro.id})}">
+            <a class="botao"
+               th:href="@{/livros/{id}/editar(id=${livro.id})}">
                 Editar
             </a>
 
@@ -71,9 +86,14 @@
                   style="display:inline"
                   onsubmit="return confirm('Deseja excluir este livro?')">
 
-                <button type="submit">Excluir</button>
+                <button class="botao botao-secundario"
+                        type="submit">
+                    Excluir
+                </button>
+
             </form>
         </td>
+
     </tr>
     </tbody>
 </table>
